@@ -48,5 +48,5 @@ Release/
 *.out
 *.app
 .omc/
-
+Practice_Cpp/DrawPaper
 # End of https://www.toptal.com/developers/gitignore/api/c++
