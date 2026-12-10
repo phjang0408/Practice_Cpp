@@ -110,7 +110,7 @@ int main() {
 ---
 
 ## 체크리스트
-- [ ] 01. vector · pair · 정렬
+- [x] 01. vector · pair · 정렬 (11650, 11651, 1181, 10814)
 - [ ] 02. string
 - [ ] 03. stack
 - [ ] 04. queue · deque
