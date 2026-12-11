@@ -17,7 +17,7 @@ int main() {
 	string str3;			// [입력 받아 생성하기]
 	cin >> str3;			// cin : 공백을 기준으로 str받기
 	getline(cin, str3);		// \n을 기준으로 입력받기
-	getline(cin, str3, 'a');// \n을 기준으로 입력받기 + 'a'문자 까지만 입력받기
+	getline(cin, str3, 'a');// \n 대신 'a'를 구분자로 입력받기 ('a' 앞까지 저장, \n은 더 이상 기준이 아님)
 
 	cout << str1 << endl;
 	cout << str2[0] << endl;
@@ -27,7 +27,7 @@ int main() {
 						*/
 
 	cout << str1.length() << endl;	// str.length() : str의 문자열 길이 반환
-	cout << str1.size() << endl;	// str.size()   : 컨테이너 공용 함수, 요소 당 크기 * 요소 개수 반환
+	cout << str1.size() << endl;	// str.size()   : 컨테이너 공용 함수, 요소 개수 반환 (string에서는 length()와 같음, 반환 타입 size_t)
 	cout << str1.capacity() << endl; // str.capacity() : 이진수로 미리 할당한 메모리 크기 반환
 
 	str2.resize(4);					// str.resize(n) : n으로 크기 조정, 크기가 작아지면 뒤에서부터 삭제. 커지면 뒤에 빈공간
@@ -45,7 +45,7 @@ int main() {
 	cout << str1.back() << endl;	// str.back() : 문자열 맨 뒤 char 반환
 	
 	cout << *str1.begin() << endl;	// str.begin() : 맨 앞 index의 반복자 반환
-	cout << *str1.end() << endl;	// str.end() : 맨 뒤 index의 반복자 반환
+	cout << *(str1.end() - 1) << endl;	// str.end() : 마지막 글자의 "다음" 칸 반복자 반환 → *str1.end()로 읽으면 안 됨
 	for(char c : str2){cout << c;}	// 범위 기반 for문 가능(char로 각 요소)
 
 	sort(str1.begin(), str1.end());					// sort 사용 가능
@@ -57,7 +57,7 @@ int main() {
 						*/
 
 	str1.append(str2);				// str.append(str2) : str뒤에 str2를 이어 붙여줌 ('+'도 같은 역할)
-	str1.append(str2, 3, 4);		// str.append(str2, n, m) : str2의 n부터 m까지를, str에 붙여줌
+	str1.append(str2, 3, 4);		// str.append(str2, n, m) : str2의 n번째부터 m개를, str에 붙여줌
 	str1.append(4, 'a');			// str.append(n, 'c') : str뒤에 n개의 'c'를 붙여줌.
 	str1.insert(3, str2);			// str.insert(n, str2) : str의 n번째 index에, str2를 끼워줌.
 	str1.push_back('o');			// str.push_back('c') : char문자를 뒤에 추가
@@ -67,8 +67,8 @@ int main() {
 	str1.replace(2,5,str2);			// str.replace(n, m, str2) : str의 n부터 m개를, str2로 교체해줌.
 	str3.clear();					// str.clear() : str을 모두 지움
 	str3.erase();					// clear와 동일
-	str1.erase(1, 5);				// str.erase(n, m) : n부터 m까지의 index를 제거해줌.
-	str1.erase(str1.front(), str1.back()); // str.erase(시작반복자, 끝 반복자) 
+	str1.erase(1, 5);				// str.erase(n, m) : n번째부터 m개를 제거해줌.
+	str1.erase(str1.begin(), str1.end()); // str.erase(시작반복자, 끝 반복자) : 반복자는 begin()/end() (front()/back()은 char 값이라 안 됨)
 
 						/* 
 						5. 다양한 함수
@@ -83,7 +83,7 @@ int main() {
 	subs = str1.substr(3);			// str1.substr(n) : n부터 끝까지 반환
 	subs = str1.substr(3, 5);		// str1.substr(n, k) : n부터 k개 반환
 
-	str1.compare(str2);				// 같다면 0 반환, str1 > str2 -> 음수, str1 > str2 -> 양수
+	str1.compare(str2);				// 같다면 0 반환, str1 < str2 -> 음수, str1 > str2 -> 양수
 	str1.swap(str2);				// str1을 str2로 교체(reference만 교환)
 
 						/* 

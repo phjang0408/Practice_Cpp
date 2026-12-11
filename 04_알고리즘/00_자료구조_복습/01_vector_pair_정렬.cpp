@@ -26,7 +26,7 @@ typedef pair<int, int> pii;     // using pii = pair<int, int>; 와 같음
 //    - sort가 원소 두 개를 꺼내 compare(a, b)를 알아서 여러 번 호출함
 //    - 매개변수 타입 = 벡터의 원소 타입 (const &로 받으면 복사 없음)
 //    - true를 반환하면 a가 b보다 앞에 옴 → a < b 반환 = 오름차순
-//    - 직접 만들면 정렬 기준을 "전부" 써야 함 (sort는 같은 값끼리 순서를 안 지켜 줌)
+//    - false면, a가 b 앞은 아님 : 일수도 있고, 아닐수도 있다
 bool cmpBySecond(const pii& a, const pii& b) {      // BJ 11651
     if (a.second != b.second) return a.second < b.second;   // 1차: second
     return a.first < b.first;                                // 2차: first
