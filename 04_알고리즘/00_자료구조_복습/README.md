@@ -69,7 +69,7 @@ int main() {
 - `substr`, `find`(+ `string::npos`), `reverse`, `to_string`, `stoi`
 - 문자 ↔ 숫자 변환 (`c - '0'`, `c - 'a'`), 알파벳 개수 세기 배열 `cnt[26]`
 - 권장: 10809 알파벳 찾기, 1157 단어 공부, 1316 그룹 단어 체커
-- ✅ 푼 문제: 10809 알파벳 찾기, 15829 Hashing (서브: 모듈러 연산)
+- ✅ 푼 문제: 10809 알파벳 찾기, 15829 Hashing (서브: 모듈러 연산), 1157 단어 공부, 1316 그룹 단어 체커
 
 ### 03. stack
 - `push / pop / top / empty`, **`empty()` 확인 없이 `top()` 호출 금지**
@@ -112,7 +112,7 @@ int main() {
 
 ## 체크리스트
 - [x] 01. vector · pair · 정렬 (11650, 11651, 1181, 10814)
-- [ ] 02. string
+- [x] 02. string (10809, 1157, 1316 + 서브 15829)
 - [ ] 03. stack
 - [ ] 04. queue · deque
 - [ ] 05. priority_queue
