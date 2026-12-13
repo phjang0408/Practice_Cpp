@@ -10,20 +10,30 @@ int main(){
 	
 	int n;
 	string s;
-	stack<char> V_L, V_R;
 
 	cin >> n;
 	for(int i = 0;i<n;i++){
+		stack<char> st;
 		cin>>s;
+		bool isVPS = true;
 		for(char ch : s){
 			if(ch == '('){
-				V_L.push(ch);
+				st.push(ch);
 			}
 			else if(ch == ')'){
-				V_L.pop();
+				if(st.empty()){
+					isVPS = false;
+					break;
+				}
+				st.pop();
 			}
 		}
-
+		if(isVPS == true && st.empty()){
+			cout << "YES\n";
+		}
+		else{
+			cout << "NO\n";
+		}
 	}
 
 
