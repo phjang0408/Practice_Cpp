@@ -1,26 +1,25 @@
 ﻿#include <iostream>
 #include <string>
+#include <stack>
+#include <vector>
+
+// answersheet을 따로 만들면서, 중간에 안 된다면 바로 NO로 끊기
 
 using namespace std;
 
 int main() {
-	string s;
-	int b;
+	ios_base::sync_with_stdio(false);
+	cin.tie(NULL);
 
-	cin >> s >> b;
+	int n; cin >> n;
+	vector<int> input(n);
+	stack<int> st;
+	vector<char> answer;
 
-	int result = 0;
-	for (char c : s) 
-	{
-		int digit;
-		if (c >= '0' && c <= '9')
-			digit = 'c' - '0';
-		else
-			digit = 'c' - 'A' + 10;
-		result = result * b + digit;
+
+	for (int i = 0; i < n; i++) {
+		int x; cin >> x;
+		if(st.empty())
 	}
-
-	cout << result;
-
 	return 0;
 }
