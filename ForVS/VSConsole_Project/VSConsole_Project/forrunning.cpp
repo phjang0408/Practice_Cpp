@@ -12,14 +12,52 @@ int main() {
 	cin.tie(NULL);
 
 	int n; cin >> n;
-	vector<int> input(n);
+	int count = 1;
 	stack<int> st;
-	vector<char> answer;
-
+	vector<char> answersheet;
 
 	for (int i = 0; i < n; i++) {
 		int x; cin >> x;
-		if(st.empty())
+
+		if (count <= x) {
+			if (st.empty() || st.top() <= x) {
+				while (x != count - 1) {
+					st.push(count++);
+					answersheet.push_back('+');
+				}
+				st.pop();
+				answersheet.push_back('-');
+			}
+			else {
+				while (x == st.top()) {
+					st.pop();
+					answersheet.push_back('-');
+				}
+				st.pop();
+				answersheet.push_back('-');
+			}
+		}
+		else { // count > x
+			if (st.empty() || st.top() < x) {
+				cout << "NO";
+				return 0;
+			}
+			else { // st.top >= x
+				while (x != st.top()) {
+					cout << st.top() <<'\n';
+					st.pop();
+					answersheet.push_back('-');
+				}
+				st.pop();
+				answersheet.push_back('-');
+			}
+		}
 	}
+
+	for (int i = 0; i < answersheet.size();i++) {
+		cout << answersheet[i];
+		if (i != answersheet.size() - 1) { cout << '\n'; }
+	}
+
 	return 0;
 }
