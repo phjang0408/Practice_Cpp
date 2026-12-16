@@ -44,7 +44,6 @@ int main() {
 			}
 			else { // st.top >= x
 				while (x != st.top()) {
-					cout << st.top() <<'\n';
 					st.pop();
 					answersheet.push_back('-');
 				}
