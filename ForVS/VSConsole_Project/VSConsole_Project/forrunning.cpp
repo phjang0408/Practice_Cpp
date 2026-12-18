@@ -1,9 +1,6 @@
 ﻿#include <iostream>
-#include <string>
-#include <stack>
+#include <deque>
 #include <vector>
-
-// answersheet을 따로 만들면서, 중간에 안 된다면 바로 NO로 끊기
 
 using namespace std;
 
@@ -11,52 +8,46 @@ int main() {
 	ios_base::sync_with_stdio(false);
 	cin.tie(NULL);
 
-	int n; cin >> n;
-	int count = 1;
-	stack<int> st;
-	vector<char> answersheet;
+	int n, hope_count; cin >> n >> hope_count;
+	int total_count = 0;
+	deque<int> Deq;
 
-	for (int i = 0; i < n; i++) {
+	for (int i = 1; i <= n; i++) {
+		Deq.push_back(i);
+	}
+
+	while (hope_count != 0) {
 		int x; cin >> x;
+		// Deq 사이즈의 절반 -> 이하면 2번쭉해서 마지막에 1번
+		int idx;
 
-		if (count <= x) {
-			if (st.empty() || st.top() <= x) {
-				while (x != count - 1) {
-					st.push(count++);
-					answersheet.push_back('+');
-				}
-				st.pop();
-				answersheet.push_back('-');
-			}
-			else {
-				while (x == st.top()) {
-					st.pop();
-					answersheet.push_back('-');
-				}
-				st.pop();
-				answersheet.push_back('-');
+		for (int i = 0; i < Deq.size(); i++) {
+			if (x == Deq.at(i)) { idx = i; }
+		}
+
+		if (idx <= (Deq.size() / 2)) {
+			while (x != Deq.front()) {
+				int ToMove = Deq.front();
+				Deq.pop_front();
+				Deq.push_back(ToMove);
+				
+				total_count += 1;
 			}
 		}
-		else { // count > x
-			if (st.empty() || st.top() < x) {
-				cout << "NO";
-				return 0;
-			}
-			else { // st.top >= x
-				while (x != st.top()) {
-					st.pop();
-					answersheet.push_back('-');
-				}
-				st.pop();
-				answersheet.push_back('-');
+		else {
+			while (x != Deq.front()) {
+				int ToMove = Deq.back();
+				Deq.pop_back();
+				Deq.push_front(ToMove);
+
+				total_count += 1;
 			}
 		}
-	}
 
-	for (int i = 0; i < answersheet.size();i++) {
-		cout << answersheet[i];
-		if (i != answersheet.size() - 1) { cout << '\n'; }
+		Deq.pop_front(); // 1번 연산
+		hope_count -= 1;
 	}
+	cout << total_count;
 
 	return 0;
 }
