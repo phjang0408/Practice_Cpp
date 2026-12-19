@@ -63,7 +63,7 @@ int main() {
     for (int i = 1; i <= 5; i++) Deq.push_back(i);     // 1 2 3 4 5 (홀수 개)
 
     int x = 3;                                          // 가운데 수를 뽑고 싶음
-    int idx = 0;
+    int idx = -1;                                       // 아직 못 찾음 (0은 맨 앞이라 "못 찾음"과 구분 안 됨)
     for (int i = 0; i < (int)Deq.size(); i++) {
         if (Deq.at(i) == x) { idx = i; break; }         // 인덱스 접근으로 위치 찾기 O(N)
     }

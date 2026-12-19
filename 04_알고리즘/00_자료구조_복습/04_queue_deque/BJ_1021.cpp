@@ -19,10 +19,10 @@ int main() {
 	while (hope_count != 0) {
 		int x; cin >> x;
 		// Deq 사이즈의 절반 -> 이하면 2번쭉해서 마지막에 1번
-		int idx;
+		int idx = -1;
 
 		for (int i = 0; i < Deq.size(); i++) {
-			if (x == Deq.at(i)) { idx = i; }
+			if (x == Deq.at(i)) { idx = i;  break; }
 		}
 
 		if (idx <= (Deq.size() / 2)) {
