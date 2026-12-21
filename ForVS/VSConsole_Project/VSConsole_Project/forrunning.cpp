@@ -5,7 +5,7 @@
 using namespace std;
 
 struct cmp {
-	bool operator()(const int& a, const int& b) {
+	bool operator()(const int& a, const int& b) const {
 		int x = a > 0 ? a : -a; int y = b > 0 ? b : -b;
 		if (x == y)	return a > b;
 		return x > y;
