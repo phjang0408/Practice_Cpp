@@ -47,8 +47,8 @@ int main() {
 ├── 06_set/
 ├── 07_map.cpp
 ├── 07_map/
-├── 08_unordered_map_set.cpp
-├── 08_unordered_map_set/
+├── 08_unordered_set_map.cpp
+├── 08_unordered_set_map/
 └── 09_복습_혼합문제/        ← 어떤 자료구조를 쓸지 스스로 고르는 연습
 ```
 
@@ -116,6 +116,7 @@ int main() {
 - 평균 O(1), 정렬 안 됨 → **순서가 필요 없을 때만** map 대신 사용
 - map과 시간 차이 직접 비교해 보기
 - 권장: 1764 듣보잡, 10816 숫자 카드 2 (map으로도 풀어 보고 비교)
+- ✅ 푼 문제: 1764 듣보잡, 10816 숫자 카드 2 (map 491ms → unordered_map 250ms)
 
 ### 09. 복습 · 혼합 문제
 문제만 보고 **어떤 자료구조를 쓸지 고르는** 연습.
@@ -131,7 +132,7 @@ int main() {
 - [x] 05. priority_queue (11279, 1927, 11286)
 - [x] 06. set (7785, 7662)
 - [x] 07. map (1620)
-- [ ] 08. unordered_map · unordered_set
+- [x] 08. unordered_map · unordered_set (1764, 10816)
 - [ ] 09. 복습 · 혼합 문제
 
 다 끝나면 `../로드맵.md`의 "선행: C++ 자료구조 복습"에 체크 → 섹션 1 시작.
