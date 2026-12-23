@@ -1,44 +1,37 @@
 ﻿#include <iostream>
+#include <map>
 #include <string>
-#include <set>
+#include <vector>
 
 using namespace std;
-
-
 int main() {
 	ios_base::sync_with_stdio(false);
 	cin.tie(NULL);
 
-	int T; cin >> T;
-	for (int i = 0; i < T; i++) {
-		int k; cin >> k;
-		multiset<int> Q;	// 동일한 점수가 되는 점.
-		for (int j = 0; j < k; j++) {
-			char cmd;
-			int number;
-			cin >> cmd >> number;
+	int N, M; cin >> N >> M;
 
-			if (cmd == 'I') { 
-				Q.insert(number); 
-			}
-			else if (cmd == 'D' && !Q.empty()) { // 삭제 -> 최소가 앞, 최대가 뒤
-				if (number == 1) {
-					Q.erase(std::prev(Q.end())); // prev(end())로 순방향 반복자를 사용. 반복자로 erase하면 multiset도 하나만 삭제
-				}
-				else if (number == -1) {
-					Q.erase(Q.begin());
-				}
+	map<string, int> dic_map;
+	vector<string> dic_vec;
 
-			}
+	for (int i = 1; i <= N; i++) { // 포켓몬 번호로도 씀 -> 1부터 시작
+		string name; cin >> name;
+		dic_map.insert(make_pair(name, i));
+		dic_vec.push_back(name);
+	}
+	// 삽입 : vector라면 O(1), set나 map이면 O(log N)
+
+	for (int i = 0; i < M; i++) {
+		string sch; cin >> sch;
+		if (isdigit(sch[0])) {	// idx -> value찾기 : vector = O(1), map = O(N)
+			// => idx로 찾는걸, map에서 O(log N)이 될 수 없나... -> value로 map찾기는 대체로 힘듬
+			// => 설계에서, vector를 한번 더 써서 담아두기
+			cout << dic_vec.at(stoi(sch) - 1) << '\n';
 		}
-		// 출력
-		
-		if (Q.empty()) { cout << "EMPTY\n"; }
-		else {
-			cout << *Q.rbegin() << " " << *Q.begin() << '\n';
+		else {					// value -> idx 찾기 : vector = O(N), map = O(log N)
+			cout << dic_map.find(sch)->second << '\n';
 		}
+
 	}
 
 	return 0;
 }
-// 메모리 	49088KB, 시간 :	1190ms
