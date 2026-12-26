@@ -1,49 +1,26 @@
 ﻿#include <iostream>
-#include <deque>
+#include <vector>
 
 using namespace std;
 
 int main() {
 	ios_base::sync_with_stdio(false);
 	cin.tie(NULL);
-	
+
 	int n; cin >> n;
-	deque<pair<int,int>> ballon;
-
-	for (int i = 1; i <= n; i++) {
+	vector<int> Fib_0 = { 1,0 }, Fib_1 = { 0,1 };
+	for (int i = 0; i < n; i++) {
 		int x; cin >> x;
-		ballon.push_back(make_pair(x,i));
-	}
 
-	while (!ballon.empty()) {
-		int move = ballon.front().first;
-		if (move > 0) {
-			move--;
-			cout << ballon.front().second << " ";
-			ballon.pop_front();
-
-			if (ballon.empty())	break;
-
-			while (move != 0) {
-				ballon.push_back(ballon.front());
-				ballon.pop_front();
-				move--;
-			}
-		}
-		else if (move < 0) {
-			cout << ballon.front().second << " ";
-			ballon.pop_front();
-
-			if (ballon.empty())	break;
-
-			while (move != 0) {
-				ballon.push_front(ballon.back());
-				ballon.pop_back();
-				move++;
-			}
+		// 반복문의 조건문이 안 맞으면 안 돌아서, ifelse 필요 X
+		for (int j = Fib_0.size(); j <= x; j++) {
+			int p_0 = Fib_0[j - 1] + Fib_0[j - 2];
+			int p_1 = Fib_1[j - 1] + Fib_1[j - 2];
+			Fib_0.push_back(p_0);
+			Fib_1.push_back(p_1);
+		cout << Fib_0[x] << " " << Fib_1[x] << '\n';
 		}
 	}
-
 
 	return 0;
 }
