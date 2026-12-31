@@ -11,8 +11,8 @@ int main() {
 		int h, w, n;
 		cin >> h >> w >> n;
 
-		int floor = (n - 1) / h + 1;
-		int room = (n - 1) % w + 1;
+  		int floor = (n - 1) % h + 1;   // 나머지 → 층
+  		int room  = (n - 1) / h + 1;   // 몫 → 호수
 
 		printf("%d%02d\n",floor,room);
 	}
