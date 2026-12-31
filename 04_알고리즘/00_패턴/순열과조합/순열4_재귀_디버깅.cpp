@@ -1,6 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
-int a[3] = {1, 2, 3};
+int a[3] = { 1, 2, 3 };
 int n = 3, r = 3; // r을 바꿔가면서 연습해보세요. :)
 void print()
 {
@@ -19,8 +19,10 @@ void makePermutation(int n, int r, int depth)
     }
     for (int i = depth; i < n; i++)
     {
+        cout << i+1 << "번째 - " << depth+1 << "번째 swap\n";
         swap(a[i], a[depth]);
         makePermutation(n, r, depth + 1);
+        cout << i+1 << "번쨰 - " << depth+1 << "번째 Re-swap\n";
         swap(a[i], a[depth]);
     }
     return;

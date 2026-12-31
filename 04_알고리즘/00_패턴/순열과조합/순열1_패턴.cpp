@@ -32,3 +32,5 @@ int main() {
 
 	return 0;
 }
+/* do while에다가, 조건식에 next_permutation이나 prev_permutation
+이 패턴을 주로 기억한다. */

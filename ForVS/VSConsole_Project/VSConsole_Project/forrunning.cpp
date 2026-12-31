@@ -1,34 +1,34 @@
 ﻿#include <bits/stdc++.h>
-
 using namespace std;
-
-void PrintV(const vector<int> v) {
-	for (int i = 0; i < v.size(); i++) {
-		cout << v[i] << " ";
-	}
-	cout << '\n';
+int a[3] = { 1, 2, 3 };
+int n = 3, r = 3; // r을 바꿔가면서 연습해보세요. :)
+void print()
+{
+    for (int i = 0; i < r; i++)
+    {
+        cout << a[i] << " ";
+    }
+    cout << "\n";
 }
-
-int main() {
-	int a[3] = { 1,2,3 };
-	vector<int> v;
-
-	for (int i = 0; i < 3; i++) {
-		v.push_back(a[i]);
-	}
-	do {
-		PrintV(v);
-	} while (next_permutation(v.begin(), v.end()));
-
-	cout << "---------------\n";
-	v.clear();
-
-	for (int i = 2; i >= 0; i--) {
-		v.push_back(a[i]);
-	}
-	do {
-		PrintV(v);
-	} while (prev_permutation(v.begin(), v.end()));
-
-	return 0;
+void makePermutation(int n, int r, int depth)
+{
+    if (r == depth)
+    {
+        print();
+        return;
+    }
+    for (int i = depth; i < n; i++)
+    {
+        cout << i+1 << "번째 - " << depth+1 << "번째 swap\n";
+        swap(a[i], a[depth]);
+        makePermutation(n, r, depth + 1);
+        cout << i+1 << "번쨰 - " << depth+1 << "번째 Re-swap\n";
+        swap(a[i], a[depth]);
+    }
+    return;
+}
+int main()
+{
+    makePermutation(n, r, 0);
+    return 0;
 }
