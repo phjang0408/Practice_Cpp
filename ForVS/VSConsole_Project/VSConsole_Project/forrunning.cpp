@@ -1,34 +1,31 @@
 ﻿#include <bits/stdc++.h>
 using namespace std;
-int a[3] = { 1, 2, 3 };
-int n = 3, r = 3; // r을 바꿔가면서 연습해보세요. :)
-void print()
-{
-    for (int i = 0; i < r; i++)
-    {
-        cout << a[i] << " ";
-    }
-    cout << "\n";
-}
-void makePermutation(int n, int r, int depth)
-{
-    if (r == depth)
-    {
-        print();
-        return;
-    }
-    for (int i = depth; i < n; i++)
-    {
-        cout << i+1 << "번째 - " << depth+1 << "번째 swap\n";
-        swap(a[i], a[depth]);
-        makePermutation(n, r, depth + 1);
-        cout << i+1 << "번쨰 - " << depth+1 << "번째 Re-swap\n";
-        swap(a[i], a[depth]);
-    }
-    return;
-}
+
+// 2. 중첩 for문
+// 중첩 for문도 재귀함수 버전과 구성 원리는 똑같다.
+// k개를 뽑는다면, for문도 k개가 필요하다.
 int main()
 {
-    makePermutation(n, r, 0);
+    
+    int n = 5;  // 5C3을 구한다면 -> for문은 3개
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            for (int k = j + 1; k < n; k++) {
+                cout << i << " : " << j << " : " << k <<'\n';
+            }
+        }
+    }
+
+    cout << "=====================\n";
+
+    // 다른 버전, for문 안에만 다를 뿐이다.
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < i; j++) {
+            for (int k = 0; k < j; k++) {
+                cout << i << " : " << j << " : " << k << '\n';
+            }
+        }
+    }
     return 0;
 }
