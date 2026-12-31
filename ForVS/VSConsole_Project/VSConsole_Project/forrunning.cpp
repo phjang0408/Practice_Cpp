@@ -1,31 +1,34 @@
 ﻿#include <bits/stdc++.h>
 using namespace std;
 
-// 2. 중첩 for문
-// 중첩 for문도 재귀함수 버전과 구성 원리는 똑같다.
-// k개를 뽑는다면, for문도 k개가 필요하다.
+void print(vector<int> v) {
+    for (int x : v) {
+        cout << x << " ";
+    }
+    cout << '\n';
+    return;
+}
+
+int n = 5, k = 3, a[5] = { 1,2,3,4,5 };
+
+void combi(int start, vector<int> b) {
+    if (b.size() == k) {
+        print(b);
+        return;
+    }
+
+    for (int i = start + 1; i < n; i++) {
+        b.push_back(i);
+        combi(i, b);
+        b.pop_back();
+    }
+
+}
+
 int main()
 {
+    vector<int> b;  // idx 그룹들이지.
+    combi(-1, b);
     
-    int n = 5;  // 5C3을 구한다면 -> for문은 3개
-
-    for (int i = 0; i < n; i++) {
-        for (int j = i + 1; j < n; j++) {
-            for (int k = j + 1; k < n; k++) {
-                cout << i << " : " << j << " : " << k <<'\n';
-            }
-        }
-    }
-
-    cout << "=====================\n";
-
-    // 다른 버전, for문 안에만 다를 뿐이다.
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < i; j++) {
-            for (int k = 0; k < j; k++) {
-                cout << i << " : " << j << " : " << k << '\n';
-            }
-        }
-    }
     return 0;
 }
