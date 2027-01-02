@@ -1,38 +1,12 @@
-﻿#include <bits/stdc++.h>
-// split
+﻿#include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
 
-void print(vector<int> v) {
-    for (int x : v) {
-        cout << x << " ";
-    }
-    cout << '\n';
-    return;
-}
+// unique() - 중복 제거
+// 정렬된 배열에서 중복을 제거하고 새로운 끝을 반환
 
-vector<string> split(const string& str, const string& delimiter) {
-    vector<string> result;
-    auto start = 0;
-    auto end = str.find(delimiter);
-    while (end != string::npos) {
-        result.push_back(str.substr(start, end - start));
-        start = end + delimiter.size();
-        end = str.find(delimiter, start);
-    }
-    result.push_back(str.substr(start));
-
-    return result;
-
-}
-
-int main()
-{
-    string s = "apple,banana,grape,mellon";
-    vector<string> fruits = split(s, ",");
-    for(string fruit : fruits){
-        cout << fruit << " ";
-    }
-
-    
+int main() {
+    // 코드 작성 영역
     return 0;
 }
