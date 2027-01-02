@@ -1,4 +1,5 @@
 ﻿#include <bits/stdc++.h>
+// split
 using namespace std;
 
 void print(vector<int> v) {
@@ -9,26 +10,29 @@ void print(vector<int> v) {
     return;
 }
 
-int n = 5, k = 3, a[5] = { 1,2,3,4,5 };
-
-void combi(int start, vector<int> b) {
-    if (b.size() == k) {
-        print(b);
-        return;
+vector<string> split(const string& str, const string& delimiter) {
+    vector<string> result;
+    auto start = 0;
+    auto end = str.find(delimiter);
+    while (end != string::npos) {
+        result.push_back(str.substr(start, end - start));
+        start = end + delimiter.size();
+        end = str.find(delimiter, start);
     }
+    result.push_back(str.substr(start));
 
-    for (int i = start + 1; i < n; i++) {
-        b.push_back(i);
-        combi(i, b);
-        b.pop_back();
-    }
+    return result;
 
 }
 
 int main()
 {
-    vector<int> b;  // idx 그룹들이지.
-    combi(-1, b);
+    string s = "apple,banana,grape,mellon";
+    vector<string> fruits = split(s, ",");
+    for(string fruit : fruits){
+        cout << fruit << " ";
+    }
+
     
     return 0;
 }
